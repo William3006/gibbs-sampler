@@ -4,8 +4,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 def gibbs(rho, n=20000, x0=10.0, y0=10.0, seed=0):
-    """Gibbs sampler for a standard bivariate normal with correlation rho.
-    Full conditionals: X|Y=y ~ N(rho*y, 1-rho^2), Y|X=x ~ N(rho*x, 1-rho^2)."""
+
     rng = np.random.default_rng(seed)
     s = np.sqrt(1 - rho**2)
     x, y = x0, y0
@@ -21,7 +20,6 @@ def acf(v, lag):
     return np.dot(v[:-lag], v[lag:]) / np.dot(v, v)
 
 def ess(v, maxlag=2000):
-    # crude effective sample size: n / (1 + 2*sum of positive-lag autocorrelations until first negative)
     s = 0.0
     for k in range(1, maxlag):
         r = acf(v, k)
