@@ -37,4 +37,3 @@ The sampler alternates between these two draws. Because the true distribution is
 - For rho = 0.99 the correlation is recovered, but the variance estimate is noticeably off and the chain mixes very slowly: it can only move along the coordinate axes, so it takes tiny steps along the narrow diagonal ridge. The effective sample size drops by roughly a factor of 100.
 - The lag-1 autocorrelation of x matches rho^2. This follows from substituting one conditional into the other, which shows the x-chain is an AR(1) process with coefficient rho^2.
 
-## Run it
